@@ -76,16 +76,16 @@ type Client struct {
 
 	logger *zap.Logger
 
-	mu          sync.RWMutex
-	tg          *telegram.Client
-	api         *tg.Client
-	cancelRun   context.CancelFunc
-	runDone     chan error
-	connected   bool
-	closed      bool
-	logDB       *sql.DB
-	selfUser    *tg.User
-	peers       *peerCache
+	mu        sync.RWMutex
+	tg        *telegram.Client
+	api       *tg.Client
+	cancelRun context.CancelFunc
+	runDone   chan error
+	connected bool
+	closed    bool
+	logDB     *sql.DB
+	selfUser  *tg.User
+	peers     *peerCache
 }
 
 // New constructs a Client. Connect must be called before any read or
@@ -294,4 +294,3 @@ func defaultStoreDir() string {
 	}
 	return filepath.Join(home, "Library", "Application Support", "teslashibe", "telegram-go")
 }
-

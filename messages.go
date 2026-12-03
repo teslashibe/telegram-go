@@ -308,4 +308,3 @@ func (c *Client) getMessagesLocal(ctx context.Context, peerID string, limit, off
 	}
 	return out, rows.Err()
 }
-
