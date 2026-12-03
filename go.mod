@@ -2,6 +2,8 @@ module github.com/teslashibe/telegram-go
 
 go 1.26.0
 
+toolchain go1.26.11
+
 require (
 	github.com/gotd/td v0.145.1
 	github.com/teslashibe/mcptool v0.1.1
