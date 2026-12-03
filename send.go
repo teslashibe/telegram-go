@@ -251,4 +251,3 @@ func guessMediaKind(path, mime string) MediaKind {
 	}
 	return MediaDocument
 }
-

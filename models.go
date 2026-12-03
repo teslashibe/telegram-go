@@ -37,20 +37,20 @@ type Peer struct {
 
 // Chat is a conversation thread (DM, small group, supergroup, channel).
 type Chat struct {
-	Peer           Peer      `json:"peer"`
-	Title          string    `json:"title,omitempty"`
-	UnreadCount    int       `json:"unreadCount"`
-	LastMessageAt  time.Time `json:"lastMessageAt,omitempty"`
-	LastMessageID  int       `json:"lastMessageId,omitempty"`
-	Pinned         bool      `json:"pinned,omitempty"`
-	Muted          bool      `json:"muted,omitempty"`
+	Peer          Peer      `json:"peer"`
+	Title         string    `json:"title,omitempty"`
+	UnreadCount   int       `json:"unreadCount"`
+	LastMessageAt time.Time `json:"lastMessageAt,omitempty"`
+	LastMessageID int       `json:"lastMessageId,omitempty"`
+	Pinned        bool      `json:"pinned,omitempty"`
+	Muted         bool      `json:"muted,omitempty"`
 }
 
 // Message is a single message stored in (or fetched into) the local log.
 type Message struct {
-	ID         int       `json:"id"`         // Telegram-side message id (per-peer)
+	ID         int       `json:"id"`              // Telegram-side message id (per-peer)
 	RowID      int64     `json:"rowId,omitempty"` // local-log monotonic id (for Watch)
-	PeerID     string    `json:"peerId"`     // canonical peer id
+	PeerID     string    `json:"peerId"`          // canonical peer id
 	SenderID   string    `json:"senderId,omitempty"`
 	SenderName string    `json:"senderName,omitempty"`
 	IsFromMe   bool      `json:"isFromMe"`
@@ -78,19 +78,19 @@ type StatusReport struct {
 // --- param structs ---
 
 type ChatListParams struct {
-	Limit       int  // default 20, max 200
-	OnlyUnread  bool
-	OnlyDirect  bool
-	OnlyGroups  bool
+	Limit        int // default 20, max 200
+	OnlyUnread   bool
+	OnlyDirect   bool
+	OnlyGroups   bool
 	OnlyChannels bool
 }
 
 type MessageListParams struct {
 	PeerID    string
-	Limit     int   // default 50, max 200
-	OffsetID  int   // Telegram-side: only msgs with id < OffsetID
-	MinID     int   // Telegram-side: only msgs with id > MinID (newer than)
-	FromLocal bool  // true = read from local log only; false = call MTProto
+	Limit     int  // default 50, max 200
+	OffsetID  int  // Telegram-side: only msgs with id < OffsetID
+	MinID     int  // Telegram-side: only msgs with id > MinID (newer than)
+	FromLocal bool // true = read from local log only; false = call MTProto
 }
 
 type SearchParams struct {
@@ -127,9 +127,9 @@ type ReactParams struct {
 }
 
 type MarkReadParams struct {
-	PeerID         string
-	MaxMessageID   int // mark everything <= this id as read; 0 = mark all
-	Confirm        bool
+	PeerID       string
+	MaxMessageID int // mark everything <= this id as read; 0 = mark all
+	Confirm      bool
 }
 
 type JoinLeaveParams struct {
